@@ -130,3 +130,50 @@ box-shadow: 0 2px 6px rgba(0,0,0, 0.08);
 .btn-recipe:hover {
   background: #34495e;
 }
+
+
+
+/* ===== Адаптив: мобильные устройства (ширина до 768px) ===== */
+@media (max-width: 768px) {
+  .page-layout {
+    /* Вместо двух колонок — одна колонка */
+    grid-template-columns: 1fr;
+    /* Перерисовываем макет: всё друг под другом */
+    grid-template-areas:
+      "header"
+      "sidebar"
+      "content"
+      "footer";
+  }
+
+  /* Меню в шапке: вместо ряда — колонка с выравниванием */
+  .site-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .main-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  /* Сайдбар: убираем серый фон, делаем аккуратнее */
+  .sidebar {
+    background: transparent;
+    padding: 0;
+  }
+
+  .sidebar ul {
+    flex-direction: row;          /* На мобильном категории в ряд — компактнее */
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .sidebar li {
+    background: #f0f0f0;
+    margin: 0;                    /* Убираем лишние отступы */
+  }
+}
+
